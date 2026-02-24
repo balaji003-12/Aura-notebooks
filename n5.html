@@ -1,0 +1,1505 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AURA NOTEBOOKS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Firebase v8 -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+<!-- QR -->
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#0f172a,#020252);
+color:#fff;
+}
+
+/* NAVBAR */
+.navbar{
+background:#020252;
+padding:14px 22px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:42px}
+.nav-links{display:flex;gap:18px;align-items:center}
+.nav-links a{
+color:#e0e7ff;
+text-decoration:none;
+font-weight:500;
+}
+.user-name{
+background:#1e3a8a;
+padding:6px 14px;
+border-radius:18px;
+font-size:14px;
+}
+.logout-btn{
+background:#dc2626;
+padding:8px 16px;
+border-radius:20px;
+color:#fff !important;
+font-weight:600;
+}
+.logout-btn:hover{background:#b91c1c}
+.hamburger{display:none;font-size:28px;cursor:pointer}
+
+@media(max-width:968px){
+.nav-links{
+display:none;
+flex-direction:column;
+background:#020252;
+position:absolute;
+top:60px;
+right:0;
+width:100%;
+padding:20px
+}
+.nav-links.show{display:flex}
+.hamburger{display:block}
+}
+
+/* SECTIONS */
+section{padding:70px 8%}
+.products,.customize,.contact{
+background:#f8fafc;
+color:#000;
+border-radius:40px 40px 0 0;
+margin-top:40px;
+}
+
+/* PRODUCTS */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.card{
+background:#fff;
+padding:20px;
+border-radius:22px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.12);
+}
+.card img{width:100%;border-radius:16px}
+.buy{
+background:linear-gradient(90deg,#ff512f,#f09819);
+border:none;
+color:#fff;
+padding:12px;
+border-radius:25px;
+width:100%;
+}
+
+/* FORM */
+input,select,textarea,button{
+padding:14px;
+border-radius:14px;
+border:1px solid #c7d2fe;
+width:100%;
+margin-bottom:12px;
+font-size:15px;
+}
+.preview{display:flex;justify-content:center;margin:20px 0}
+.preview img{width:160px;border-radius:18px;border:2px dashed #94a3b8}
+.total{text-align:center;font-size:22px;font-weight:700;color:#020252}
+
+button{
+background:linear-gradient(90deg,#38bdf8,#2563eb);
+border:none;
+color:#fff;
+font-weight:600;
+cursor:pointer;
+}
+
+/* FOOTER */
+.footer{
+background:#020252;
+color:#e0e7ff;
+padding:50px 8%;
+margin-top:80px;
+}
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:30px;
+}
+.footer h3{color:#fff}
+.footer p,.footer a{color:#c7d2fe;text-decoration:none}
+.footer a:hover{color:#fff}
+.social-icons a{
+font-size:22px;
+margin-right:15px;
+color:#c7d2fe;
+}
+.social-icons a:hover{color:#fff}
+.map iframe{
+width:100%;
+height:200px;
+border-radius:16px;
+border:0;
+}
+.footer-bottom{
+text-align:center;
+margin-top:30px;
+font-size:14px;
+opacity:.8;
+}
+
+/* About Section */
+.about-section {
+    padding: 60px 10%;
+    background: #fafafa;
+    font-family: 'Poppins', sans-serif;
+    color:#000;
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeIn 1.2s ease-in-out forwards;
+}
+
+.about-image img {
+    width: 330px;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0px 6px 20px rgba(0,0,0,0.1);
+    transition: transform 0.4s ease;
+}
+
+.about-image img:hover {
+    transform: scale(1.05);
+}
+
+.about-content {
+    max-width: 550px;
+}
+
+.about-content h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.about-content p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.about-btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #ff914d;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+.about-btn:active{
+  background-color: green;
+  box-shadow: 0 5px grey;
+  transform: translateY(8px) ;
+}
+
+.about-btn:hover {
+    background: yellow;
+    color: darkblue;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* HERO SECTION */
+.hero{
+  min-height:90vh;
+  display:flex;
+  align-items:center;
+  background:linear-gradient(135deg,#0f172a,#020252);
+  padding:80px 8%;
+}
+
+.hero-container{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+
+/* TEXT */
+.hero-text h1{
+  font-size:48px;
+  line-height:1.2;
+  margin-bottom:20px;
+  color:#f8fafc;
+}
+
+.hero-text h1 span{
+  color:#38bdf8;
+}
+
+.hero-text p{
+  font-size:18px;
+  line-height:1.7;
+  color:#c7d2fe;
+  max-width:520px;
+}
+
+/* BUTTONS */
+.hero-buttons{
+  margin-top:30px;
+  display:flex;
+  gap:18px;
+}
+
+.btn-primary{
+  padding:14px 34px;
+  background:linear-gradient(90deg,#ff512f,#f09819);
+  color:#fff;
+  text-decoration:none;
+  border-radius:30px;
+  font-weight:600;
+}
+
+.btn-primary:hover{
+  opacity:0.9;
+}
+
+.btn-secondary{
+  padding:14px 34px;
+  border:2px solid #38bdf8;
+  color:#38bdf8;
+  text-decoration:none;
+  border-radius:30px;
+  font-weight:600;
+}
+
+.btn-secondary:hover{
+  background:#38bdf8;
+  color:#020252;
+}
+
+/* IMAGES */
+.hero-images{
+  position:relative;
+  height:420px;
+}
+
+.float-img{
+  position:absolute;
+  width:220px;
+  border-radius:22px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.35);
+  animation:float 6s ease-in-out infinite;
+}
+
+.img1{
+  top:0;
+  left:20%;
+  animation-delay:0s;
+}
+
+.img2{
+  top:120px;
+  right:0;
+  width:200px;
+  animation-delay:1.5s;
+}
+
+.img3{
+  bottom:0;
+  left:5%;
+  width:180px;
+  animation-delay:3s;
+}
+
+/* FLOAT ANIMATION */
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-20px)}
+  100%{transform:translateY(0)}
+}
+
+/* RESPONSIVE */
+@media(max-width:990px){
+  .hero-container{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+
+  .hero-images{
+    height:300px;
+  }
+
+  .hero-buttons{
+    justify-content:center;
+  }
+}
+
+
+
+
+
+
+
+
+.projects-section {
+  position: relative;
+  max-width: 1200px;
+  margin: 120px auto;
+  padding: 90px 45px;
+  border-radius: 36px;
+
+  background:
+    radial-gradient(circle at top left, rgba(255,204,0,0.18), transparent 45%),
+    radial-gradient(circle at bottom right, rgba(90,124,255,0.22), transparent 50%),
+    linear-gradient(135deg, #fffdf5, #f2f6ff);
+
+  box-shadow: 0 55px 120px rgba(0,0,0,0.28);
+  overflow: hidden;
+}
+
+/* Paper texture */
+.projects-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0,0,0,0.025),
+      rgba(0,0,0,0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Floating glow */
+.projects-bg::before,
+.projects-bg::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: 0.75;
+  animation: projectsFloat 14s infinite alternate ease-in-out;
+}
+
+.projects-bg::before {
+  width: 440px;
+  height: 440px;
+  background: #ffcc00;
+  top: -200px;
+  left: -200px;
+}
+
+.projects-bg::after {
+  width: 480px;
+  height: 480px;
+  background: #5a7cff;
+  bottom: -220px;
+  right: -220px;
+}
+
+@keyframes projectsFloat {
+  from { transform: translateY(0); }
+  to   { transform: translateY(45px); }
+}
+
+/* Title */
+.projects-section h2 {
+  font-size: 42px;
+  text-align: center;
+  margin-bottom: 10px;
+  color: #0b1c4d;
+  letter-spacing: 1.4px;
+}
+
+.projects-subtitle {
+  text-align: center;
+  font-size: 18px;
+  opacity: 0.8;
+  margin-bottom: 70px;
+}
+
+/* Grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 36px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Cards */
+.project-card {
+  position: relative;
+  padding: 44px 30px;
+  border-radius: 28px;
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.7);
+  text-align: center;
+
+  box-shadow: 0 22px 44px rgba(0,0,0,0.15);
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-16px) scale(1.04);
+  box-shadow: 0 38px 70px rgba(0,0,0,0.28);
+}
+
+/* Highlight */
+.project-card.highlight {
+  background: linear-gradient(135deg, #ffcc00, #ffe066);
+}
+
+/* Badge */
+.badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 6px 14px;
+  background: #0b1c4d;
+  color: #fff;
+  border-radius: 20px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* Icon */
+.project-card .icon {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 20px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ffcc00, #ffe066);
+  font-size: 36px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 26px rgba(255,204,0,0.65);
+}
+
+/* Text */
+.project-card h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+  color: #0b1c4d;
+}
+
+.project-card p {
+  font-size: 16px;
+  color: #333;
+  line-height: 1.6;
+} 
+@media (max-width: 768px) {
+  .projects-section {
+    padding: 60px 25px;
+  }
+
+  .projects-section h2 {
+    font-size: 30px;
+  }
+
+  .projects-subtitle {
+    font-size: 16px;
+  }
+}
+
+
+</style>
+</head>
+
+<body id="home">
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="brand">
+    <img src="/images/loo.jpg" class="logo">
+    <b>AURA NOTEBOOKS</b>
+  </div>
+
+  <div class="hamburger" onclick="menu.classList.toggle('show')">☰</div>
+
+  <div class="nav-links" id="menu">
+    <a href="n5.html#home">Home</a>
+    <a href="n5.html#about-section">About</a>
+    <a href="n5.html#AI">AI Recommendation</a>
+    <a href="n5.html#products">Products</a>
+    <a href="n5.html#customize">Customize</a>
+    <a href="MyOrder1.html">My Orders</a>
+    <a href="n5.html#contact">Contact</a>
+    <a href="n5.html#works">Works</a>
+    <span class="user-name" id="userName">User</span>
+    <a href="#" class="logout-btn" onclick="logout()">Logout</a>
+  </div>
+</div> 
+
+
+
+
+
+<!-- HERO / HOME -->
+<section id="home" class="hero">
+  <div class="hero-container">
+
+    <!-- LEFT CONTENT -->
+    <div class="hero-text">
+      <h1>
+        Premium <span>Custom Notebooks</span><br>
+        Made for Your Ideas
+      </h1>
+
+      <p>
+        Designed for students, professionals, and creators.
+        Experience smooth writing, durability, and elegant design
+        crafted to inspire productivity every day.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#products" class="btn-primary">Shop Now</a>
+        <a href="#about-section" class="btn-secondary">Learn More</a>
+      </div>
+    </div>
+
+    <!-- RIGHT IMAGES -->
+    <div class="hero-images">
+      <img src="/images/loo.jpg" class="float-img img1">
+      <img src="/images/loo.jpg" class="float-img img2">
+      <img src="/images/loo.jpg" class="float-img img3">
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about-section" class="about-section">
+    <div class="about-container">
+        <div class="about-image">
+            <img src="/images/loo.jpg" alt="Notebook Image">
+        </div>
+
+        <div class="about-content">
+            <h2>About Our Notebooks</h2>
+            <p>
+                We create premium-quality notebooks designed for students, professionals, and creators.
+                Our goal is to bring you the perfect writing experience through durability, smooth pages,
+                and elegant designs. Each notebook is crafted with high-grade paper and long-lasting
+                binding to support your daily creativity and productivity.
+            </p>
+
+            <p>
+                Whether you're writing notes, sketching ideas, or planning your day, our notebooks are
+                made to inspire you.
+            </p>
+
+            <a href="know.html" class="about-btn">Know More</a>
+        </div>
+    </div> 
+</section>
+<section id="works">
+ <section class="projects-section">
+  <div class="projects-bg"></div>
+
+  <h2>🎓 Our Works with Schools & Colleges</h2>
+  <p class="projects-subtitle">
+    Trusted by educational institutions for quality notebooks & printing
+  </p>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="badge">School</div>
+      <div class="icon">🏫</div>
+      <h3>School Notebooks</h3>
+      <p>
+        Custom ruled notebooks with school logo, student name pages and high-quality binding.
+      </p>
+    </div>
+
+    <div class="project-card">
+      <div class="badge">College</div>
+      <div class="icon">🎓</div>
+      <h3>College Records</h3>
+      <p>
+        Record notebooks and practical files printed for colleges with durable covers.
+      </p>
+    </div>
+
+    <div class="project-card">
+      <div class="badge">Bulk</div>
+      <div class="icon">📦</div>
+      <h3>Bulk Supply</h3>
+      <p>
+        Large-scale notebook supply delivered on time for academic institutions.
+      </p>
+    </div>
+
+    <div class="project-card">
+      <div class="badge">Custom</div>
+      <div class="icon">🖨️</div>
+      <h3>Custom Printing</h3>
+      <p>
+        Institution-specific designs, branding, page layouts and cover customization.
+      </p>
+    </div>
+
+  </div>
+</section>
+</section>
+
+<style>
+.about-section {
+    padding: 60px 10%;
+    background: linear-gradient(135deg,#0f172a,#020252);
+    font-family: 'Poppins', sans-serif;
+    color:#fff;
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeIn 1.2s ease-in-out forwards;
+}
+
+.about-image img {
+    width: 330px;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0px 6px 20px rgba(0,0,0,0.3);
+    transition: transform 0.4s ease;
+}
+
+.about-image img:hover {
+    transform: scale(1.05);
+}
+
+.about-content {
+    max-width: 550px;
+}
+
+.about-content h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #f0f9ff; /* lighter text for dark background */
+}
+
+.about-content p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #c7d2fe; /* readable text color */
+    margin-bottom: 10px;
+}
+
+.about-btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #ff914d;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+.about-btn:active{
+  background-color: green;
+  box-shadow: 0 5px grey;
+  transform: translateY(8px) ;
+}
+
+.about-btn:hover {
+    background: #facc15;
+    color: #020252;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Chat Widget */
+.chat-widget {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 320px;
+  max-height: 420px;
+  background: linear-gradient(135deg,#020252,#0f172a);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  transition: all 0.4s ease;
+  transform: translateY(100%);
+}
+
+.chat-widget.show {
+  transform: translateY(0);
+}
+
+.chat-header {
+  background: #1e3a8a;
+  color: #fff;
+  padding: 12px 16px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.chat-body {
+  padding: 12px;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bot-msg, .user-msg {
+  padding: 10px 14px;
+  border-radius: 12px;
+  max-width: 80%;
+  animation: fadeInUp 0.3s ease forwards;
+}
+
+.bot-msg {
+  background: #2563eb;
+  color: #fff;
+  align-self: flex-start;
+}
+
+.user-msg {
+  background: #38bdf8;
+  color: #020252;
+  align-self: flex-end;
+}
+
+.chat-input {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid #94a3b8;
+  background: #0f172a;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+}
+
+.chat-input button {
+  margin-left: 8px;
+  background: #ff512f;
+  border: none;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+/* Floating Chat Button */
+.chat-toggle-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: linear-gradient(135deg,#38bdf8,#2563eb);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.chat-toggle-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+}
+
+ .ai-box{
+  background:#fff;
+  color:#000;
+  padding:25px;
+  border-radius:40px;
+  max-width:400px;
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.ai-box select, .ai-box button{
+  width:100%;
+  padding:10px;
+  margin-top:12px;
+  border-radius:10px;
+}
+
+.ai-box button{
+  background:#020252;
+  color:#fff;
+  border:none;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.ai-result{
+  margin-top:5px;
+  background:#f1f5f9;
+  padding:55px;
+  border-radius:12px;
+}
+
+.ai-box{
+  animation: floatIn .5s ease;
+}
+
+@keyframes floatIn{
+  from{opacity:0; transform:translateY(20px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+
+
+.skeleton-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:28px;
+}
+
+.skeleton-card{
+  height:320px;
+  border-radius:22px;
+  background:linear-gradient(
+    90deg,
+    #e5e7eb 25%,
+    #f3f4f6 37%,
+    #e5e7eb 63%
+  );
+  background-size:400% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer{
+  0%{background-position:100% 0}
+  100%{background-position:-100% 0}
+}
+
+
+
+
+
+
+
+</style>
+<section id="AI">
+<div class="ai-wrapper">
+  <div class="ai-box">
+    <h2>🤖 AI Notebook Recommender</h2>
+
+    <select id="purpose">
+      <option value="">Select Purpose</option>
+      <option value="exam">Exam Preparation</option>
+      <option value="notes">Daily Notes</option>
+      <option value="drawing">Drawing / Sketch</option>
+      <option value="project">Project / Record</option>
+      <option value="handwriting">Handwriting Practice</option>
+    </select>
+
+    <button onclick="recommend()">Recommend Notebook</button>
+
+    <div id="result" class="ai-result"></div>
+  </div>
+</div>
+<div id="loader" class="skeleton-grid">
+  <div class="skeleton-card"></div>
+  <div class="skeleton-card"></div>
+  <div class="skeleton-card"></div>
+</div>
+
+
+</section>
+<!-- PRODUCTS -->
+<section id="products" class="products">
+<h2>Order Your Notebook</h2>
+<div class="grid" id="productGrid"></div>
+</section>
+
+<!-- CUSTOMIZE -->
+<section id="customize" class="customize">
+<h2>Customize Notebook</h2>
+<!-- COVER TEXT INPUT -->
+<input
+  type="text"
+  placeholder="Your Name on Cover"
+  oninput="document.getElementById('coverText').innerText = this.value || 'AURA'"
+>
+
+<input id="pages" readonly placeholder="Pages">
+<input id="price" readonly placeholder="Base Price">
+<input id="quantity" type="number" value="1" min="1">
+
+<select id="type">
+<option>Normal</option>
+<option>Premium (+₹100)</option>
+</select>
+
+<select id="paperType">
+<option value="Ruled">Ruled</option>
+<option value="Unruled">Unruled (+₹20)</option>
+</select>
+
+<input id="phone" placeholder="Phone Number">
+<textarea id="address" placeholder="Delivery Address"></textarea>
+<input type="file" id="imageUpload">
+
+<div class="preview">
+  <div class="notebook">
+    <img id="previewImage" src="/images/loo.jpg" class="base-cover">
+    <div id="coverText" class="cover-text">AURA</div>
+  </div>
+</div>
+
+<style>
+    .reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  transition: 0.3s ease;
+}
+
+    .notebook{
+  position: relative;
+  width: 220px;
+  height: 280px;
+}
+
+.base-cover{
+  width:100%;
+  height:100%;
+  border-radius:18px;
+}
+
+.cover-text{
+  position:absolute;
+  bottom:20%;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:20px;
+  font-weight:700;
+  color:#fff;
+  text-shadow:0 2px 6px rgba(0,0,0,0.6);
+  pointer-events:none;
+}
+
+  .notebook{
+  position: relative;
+  width: 220px;
+  height: 280px;
+}
+
+.base-cover{
+  width:100%;
+  height:100%;
+  border-radius:18px;
+}
+
+.design-overlay{
+  position:absolute;
+  top:25%;
+  left:15%;
+  width:70%;
+  height:40%;
+  object-fit:cover;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+.ai-wrapper{
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+</style>
+
+<div class="total">Total ₹<span id="total">0</span></div>
+
+<h3 style="text-align:center;color:#020252">Pay via UPI</h3>
+<div id="paymentQR"></div><br>
+
+<p id="paymentMsg" style="text-align:center;color:green;font-weight:600"></p>
+
+
+
+<button onclick="saveOrder()">Confirm Order</button>
+<p id="paymentMsg" style="font-weight:bold;margin-top:10px;"></p>
+
+<div id="paymentQR" style="display:none; margin-top:10px;"></div>
+<button onclick="downloadInvoice()">Download Invoice (PDF)</button>
+</section>
+
+<!-- ABOUT -->
+
+
+<section id="contact">
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+
+    <div>
+      <h3>AURA NOTEBOOKS</h3>
+      <p>Custom notebooks made with precision & care.</p>
+    </div>
+
+    <div>
+      <h3>Quick Links</h3>
+      <p><a href="#home">Home</a></p>
+      <p><a href="#about-section">About</a></p>
+      <p><a href="#products">Products</a></p>
+      <p><a href="#customize">Customize</a></p>
+      <p><a href="MyOrder.html">My Orders</a></p>
+      <p><a href="#contact">Contact</a></p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p>📞 9360361784</p>
+      <a href="mailto:auracreator4@gmail.com">📧auracreator4@gmail.com</a>
+      <p>🏢 Office: 90,Srinivasa ragavan street,R.S.puram,Coimbatore - 641002</p>
+    </div>
+     <div> <h3>Office Location</h3> <div class="map"> <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d400.95547543555364!2d76.94824591422717!3d11.002026789115575!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba85900427b4f3d%3A0x3dc434ed234c8585!2sAURA%20NOTEBOOKS!5e1!3m2!1sen!2sin!4v1768743266710!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe> </div> </div>
+
+    <div>
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="https://www.youtube.com/@AURANOTEBOOKS" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.instagram.com/aura___notebooks?igsh=amhycmFwM3p5d28=" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://twitter.com/@auracreator4" target="_blank"><i class="fab fa-x-twitter"></i></a>
+        <a href="https://www.linkedin.com/in/aura-notebooks-92330a3a3/" target="_blank"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 AURA NOTEBOOKS · All Rights Reserved
+  </div>
+</footer> 
+</section>
+
+
+<script>
+    const OWNER_WHATSAPP = "919360361784"; 
+// 🔁 replace with real owner number (91 + number)
+
+firebase.initializeApp({
+apiKey:"AIzaSyBTxs7Z0d-UEmC2FN0Da3xBKdixWuIX9L8",
+authDomain:"aura-367e3.firebaseapp.com",
+databaseURL:"https://aura-367e3-default-rtdb.firebaseio.com",
+projectId:"aura-367e3"
+});
+
+const auth=firebase.auth();
+const db=firebase.database();
+const ADMIN_WHATSAPP = "919360361784"; // Admin number with country code
+
+// 🔐 Store current order ID for payment
+let currentOrderId = "";
+
+// 💳 Generate UPI QR with Amount + Order ID
+function generatePaymentQR(totalAmt, orderId) {
+  document.getElementById("paymentQR").innerHTML = "";
+
+  const upiLink =
+    `upi://pay?pa=9360361784@fam` +
+    `&pn=AURA%20NOTEBOOKS` +
+    `&am=${totalAmt}` +
+    `&cu=INR` +
+    `&tn=Order%20ID%3A%20${orderId}`;
+
+  new QRCode("paymentQR", {
+    text: upiLink,
+    width: 180,
+    height: 180
+  });
+
+  document.getElementById("paymentMsg").innerText =
+    `Scan & Pay ₹${totalAmt} | Order ID: ${orderId} | Send payment screenshot with transaction id by confirm order`;
+}
+
+
+auth.onAuthStateChanged(u=>{
+if(!u) location.href="login.html";
+else{
+document.getElementById("userName").innerText =
+u.displayName || u.email.split("@")[0];
+}
+});
+
+const PAPER_PRICES={Ruled:0,Unruled:20};
+const PREMIUM_PRICE=100;
+
+const products=[
+{pages:80,price:40},{pages:100,price:45},{pages:120,price:60},
+{pages:160,price:85},{pages:200,price:110}
+];
+products.forEach(p=>{
+  document.getElementById("productGrid").innerHTML += `
+    <div class="card">
+      <img src="/images/loo.jpg" alt="Notebook Image">
+      <h3>${p.pages} Pages</h3>
+      <p>₹${p.price}</p>
+      <button class="buy" onclick="selectProduct(${p.pages},${p.price})">
+        BUY NOW
+      </button>
+    </div>
+  `;
+});
+
+
+function selectProduct(p,pr){
+pages.value=p;
+price.value=pr;
+updateTotal();
+customize.scrollIntoView({behavior:"smooth"});
+}
+
+let img="";
+imageUpload.onchange=()=>{
+let r=new FileReader();
+r.onload=()=>{img=r.result;previewImage.src=img};
+r.readAsDataURL(imageUpload.files[0]);
+};
+
+
+function updateTotal(){
+let base=price.value*quantity.value;
+let premium=(type.value==="Premium")?PREMIUM_PRICE:0;
+let paper=PAPER_PRICES[paperType.value];
+let totalAmt = base + premium + paper;
+total.innerText=base+premium+paper;
+ const previewOrderId = "AURA-PREVIEW";
+ // 🔹 SHOW QR CODE BEFORE CONFIRM
+  document.getElementById("paymentQR").style.display = "block";
+  generatePaymentQR(totalAmt, previewOrderId);
+}
+quantity.oninput=type.onchange=paperType.onchange=updateTotal;
+
+
+
+function generateOrderId(){return "AURA-"+Math.floor(10000+Math.random()*90000)}
+
+function saveOrder(){
+  const u = auth.currentUser;
+  const id = db.ref().push().key;
+  const orderId = generateOrderId();
+  currentOrderId = orderId;
+  let base = price.value * quantity.value;
+  let premium = (type.value === "Premium") ? PREMIUM_PRICE : 0;
+  let paper = PAPER_PRICES[paperType.value];
+  let totalAmt = base + premium + paper; 
+ sendOwnerWhatsApp(orderId, totalAmt);
+     // Customer
+sendAdminWhatsApp(orderId, totalAmt); // Admin
+
+
+  db.ref("orders/"+u.uid+"/"+id).set({
+    orderId,
+    pages: pages.value,
+    quantity: quantity.value,
+    paperType: paperType.value,
+    total: totalAmt,
+    phone: phone.value,
+    address: address.value,
+    image: img,
+    status: "Payment Pending",
+    time: new Date().toLocaleString("en-IN", {
+      timeZone:"Asia/Kolkata",
+      hour12:false
+    })
+  });
+
+  alert("Order placed successfully!");
+
+  // 📲 WhatsApp notifications
+  sendWhatsApp(orderId, totalAmt);       // Customer
+  sendAdminWhatsApp(orderId, totalAmt);  // Admin
+}
+
+
+function logout(){
+auth.signOut().then(()=>location.href="login.html");
+}
+
+function downloadInvoice(){
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF();
+
+  pdf.setFontSize(18);
+  pdf.text("AURA NOTEBOOKS - Invoice", 20, 20);
+
+  pdf.setFontSize(12);
+ pdf.text("Order ID: " + currentOrderId, 20, 35);
+  pdf.text("Date: " + new Date().toLocaleString("en-IN", {
+    timeZone:"Asia/Kolkata", hour12:false
+  }), 20, 45);
+
+  pdf.text("Pages: " + pages.value, 20, 60);
+  pdf.text("Quantity: " + quantity.value, 20, 70);
+  pdf.text("Paper Type: " + paperType.value, 20, 80);
+  pdf.text("Total Amount: ₹" + total.innerText, 20, 95);
+
+  pdf.text("Delivery Address:", 20, 110);
+  pdf.text(address.value, 20, 120, { maxWidth: 170 });
+
+  pdf.text("Thank you for shopping with AURA NOTEBOOKS 💙", 20, 150);
+
+  pdf.save("AURA_Invoice.pdf");
+}
+
+function sendAdminWhatsApp(orderId, totalAmt){
+  const msg = `
+🆕 *NEW ORDER RECEIVED*
+
+🆔 Order ID: ${orderId}
+👤 Customer: ${auth.currentUser.email}
+📞 Phone: ${phone.value}
+
+📄 Pages: ${pages.value}
+📦 Quantity: ${quantity.value}
+📘 Paper: ${paperType.value}
+💰 Total: ₹${totalAmt}
+
+📍 Address:
+${address.value}
+
+⏰ Time:
+${new Date().toLocaleString("en-IN", {
+  timeZone:"Asia/Kolkata",
+  hour12:false
+})}
+`;
+
+  window.open(
+    `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(msg)}`,
+    "_blank"
+  );
+}
+
+
+
+function recommend(){
+  const p = document.getElementById("purpose").value;
+  let r = "";
+
+  if(p==="exam"){
+    r = `
+    📚 <b>Exam Preparation Notebook</b><br>
+    Pages: 200<br>
+    Paper: Ruled (70 GSM)<br>
+    Cover: Premium Hard Cover<br>
+    AI Reason: Helps structured writing & long study hours
+    `;
+  }
+
+  else if(p==="notes"){
+    r = `
+    📝 <b>Daily Notes Notebook</b><br>
+    Pages: 120<br>
+    Paper: Ruled (60 GSM)<br>
+    Cover: Soft Cover<br>
+    AI Reason: Lightweight & easy to carry
+    `;
+  }
+
+  else if(p==="drawing"){
+    r = `
+    🎨 <b>Drawing Notebook</b><br>
+    Pages: 100<br>
+    Paper: Plain (120 GSM)<br>
+    Cover: Premium Hard Cover<br>
+    AI Reason: Thick paper avoids ink bleeding
+    `;
+  }
+
+  else if(p==="project"){
+    r = `
+    📓 <b>Project Record Notebook</b><br>
+    Pages: 180<br>
+    Paper: Ruled + Margin<br>
+    Cover: Hard Binding<br>
+    AI Reason: Best for neat records & submissions
+    `;
+  }
+
+  else if(p==="handwriting"){
+    r = `
+    ✍️ <b>Handwriting Practice Notebook</b><br>
+    Pages: 160<br>
+    Paper: Ruled (Wide lines)<br>
+    Cover: Soft Cover<br>
+    AI Reason: Improves letter spacing and consistency
+    `;
+  }
+
+  document.getElementById("result").innerHTML = r || "Please select a purpose";
+}
+
+
+function sendOwnerWhatsApp(orderId, totalAmt){
+  const msg = `
+🧾 *NEW ORDER – AURA NOTEBOOKS*
+
+🆔 Order ID: ${orderId}
+
+👤 Customer Phone: ${phone.value}
+
+📄 Pages: ${pages.value}
+📦 Quantity: ${quantity.value}
+📘 Paper Type: ${paperType.value}
+📕 Binding: ${type.value}
+
+💰 Total Amount: ₹${totalAmt}
+
+📍 Delivery Address:
+${address.value}
+
+⏳ Payment Status: Pending
+
+📌 Customer will send payment screenshot shortly.
+`;
+
+  window.open(
+    `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(msg)}`,
+    "_blank"
+  );
+}
+
+
+
+
+
+
+const reveals = document.querySelectorAll('.reveal');
+window.addEventListener('scroll', () => {
+  reveals.forEach(r => {
+    if (r.getBoundingClientRect().top < window.innerHeight - 80) {
+      r.classList.add('show');
+    }
+  });
+});
+
+
+setTimeout(()=>{
+  document.getElementById("loader").style.display="none";
+},800);
+
+
+
+</script>
+
+
+
+
+
+
+
+
+</body>
+</html>

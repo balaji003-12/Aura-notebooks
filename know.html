@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<style>
+    .feature-section {
+  position: relative;
+  padding: 100px 40px;
+  overflow: hidden;
+}
+
+/* Background glow */
+.feature-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: #ffcc00;
+  top: -200px;
+  right: -200px;
+  border-radius: 50%;
+  filter: blur(160px);
+  opacity: 0.45;
+}
+
+/* Container */
+.feature-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* Card */
+.feature-card {
+  background: linear-gradient(135deg, #ffffff, #f4f7ff);
+  padding: 45px;
+  border-radius: 30px;
+  box-shadow: 0 40px 90px rgba(0,0,0,0.18);
+}
+
+/* Title */
+.feature-title {
+  font-size: 28px;
+  margin-bottom: 18px;
+  color: #0b1c4d;
+}
+
+.feature-title i {
+  color: #ffcc00;
+  margin-right: 10px;
+}
+
+/* Description */
+.feature-desc {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #555;
+  margin-bottom: 28px;
+}
+
+/* List */
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 35px;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 14px;
+  font-size: 15px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.feature-list li:hover {
+  transform: translateX(8px);
+}
+
+.feature-list i {
+  color: #0b1c4d;
+  font-size: 18px;
+}
+
+/* Support */
+.support-box {
+  background: linear-gradient(135deg, #0b1c4d, #142d8f);
+  color: #fff;
+  padding: 26px;
+  border-radius: 22px;
+}
+
+.support-box h4 {
+  margin-bottom: 12px;
+}
+
+.support-box a {
+  color: #ffcc00;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* RIGHT COLUMN VISUAL */
+.feature-visual {
+  display: grid;
+  gap: 30px;
+}
+
+.visual-card {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 26px;
+  text-align: center;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+  transition: transform 0.4s ease;
+}
+
+.visual-card i {
+  font-size: 42px;
+  color: #0b1c4d;
+  margin-bottom: 12px;
+}
+
+.visual-card:hover {
+  transform: translateY(-12px);
+}
+
+.visual-card.highlight {
+  background: linear-gradient(135deg, #ffcc00, #ffe066);
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  .feature-container {
+    grid-template-columns: 1fr;
+  }
+}
+/* NAVBAR */
+.navbar{
+background:#020252;
+padding:14px 22px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+</style>
+<body>
+
+ 
+    <section class="feature-section">
+  <div class="feature-glow"></div>
+
+  <div class="feature-container">
+
+    <!-- LEFT COLUMN (TEXT) -->
+    <div class="feature-card">
+
+      <h3 class="feature-title">
+        <i class="fa-solid fa-book-open-reader"></i>
+        Premium Quality Notebooks
+      </h3>
+
+      <p class="feature-desc">
+        Our notebooks are crafted with premium paper, smooth writing surface,
+        durable binding, and attractive designs — ideal for schools, colleges,
+        offices, and personal use.
+      </p>
+
+      <ul class="feature-list">
+        <li><i class="fa-solid fa-file-lines"></i> 57 GSM premium writing paper</li>
+        <li><i class="fa-solid fa-book"></i> Hardbound & Softbound options</li>
+        <li><i class="fa-solid fa-ruler-combined"></i> Multiple sizes & page counts</li>
+        <li><i class="fa-solid fa-link"></i> Long-lasting binding</li>
+        <li><i class="fa-solid fa-leaf"></i> Eco-friendly materials</li>
+        <li><i class="fa-solid fa-pen-nib"></i> Smooth & easy writing</li>
+        <li><i class="fa-solid fa-industry"></i> Bulk production supported</li>
+        <li><i class="fa-solid fa-award"></i> Premium finishing touch</li>
+        <li><i class="fa-solid fa-repeat"></i> Repeat institutional buyers</li>
+      </ul>
+
+      <div class="support-box">
+        <h4><i class="fa-solid fa-headset"></i> Need help? We’re here!</h4>
+        <p><i class="fa-solid fa-phone"></i> +91 9360361784</p>
+        <p>
+          <i class="fa-solid fa-envelope"></i>
+          <a href="mailto:auracreator4@gmail.com">auracreator4@gmail.com</a>
+        </p>
+        <p><i class="fa-solid fa-clock"></i> Mon–Sat | 10 AM – 8 PM</p>
+        <p><i class="fa-solid fa-location-dot"></i> Coimbatore, Tamil Nadu</p>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN (GRAPHICS / IMAGE) -->
+    <div class="feature-visual">
+      <div class="visual-card">
+        <i class="fa-solid fa-school"></i>
+        <h4>Trusted by Schools</h4>
+      </div>
+
+      <div class="visual-card">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <h4>Preferred by Colleges</h4>
+      </div>
+
+      <div class="visual-card highlight">
+        <i class="fa-solid fa-star"></i>
+        <h4>Premium Quality</h4>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>

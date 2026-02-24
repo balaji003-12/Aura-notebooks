@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AURA NOTEBOOKS – Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Firebase v8 -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(-45deg,#667eea,#764ba2,#6dd5ed,#2193b0);
+  background-size:400% 400%;
+  animation:gradientMove 12s ease infinite;
+  transition:0.4s;
+  overflow:hidden;
+}
+
+/* Dark Mode */
+body.dark{
+  background:linear-gradient(-45deg,#0f2027,#203a43,#2c5364);
+}
+
+/* Background animation */
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Container */
+.container{
+  display:flex;
+  width:90%;
+  max-width:1000px;
+  border-radius:25px;
+  backdrop-filter:blur(20px);
+  background:rgba(255,255,255,0.15);
+  box-shadow:0 25px 60px rgba(0,0,0,0.35);
+  overflow:hidden;
+  animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* Left */
+.left{
+  width:50%;
+  padding:60px 40px;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+/* Animated Logo */
+.logo{
+  width:90px;
+  height:90px;
+  border-radius:20px;
+  background:linear-gradient(135deg,#ffcc70,#ff8177);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  font-weight:700;
+  color:white;
+  box-shadow:0 15px 35px rgba(0,0,0,0.4);
+  animation:floatLogo 3s ease-in-out infinite;
+}
+
+@keyframes floatLogo{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+  100%{transform:translateY(0);}
+}
+
+.left h1{margin-top:20px;font-size:30px;}
+.left p{margin-top:10px;font-size:14px;opacity:0.9;}
+
+/* Right */
+.right{
+  width:50%;
+  padding:60px 50px;
+  background:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+  transition:0.4s;
+}
+
+body.dark .right{
+  background:#1e293b;
+  color:white;
+}
+
+input{
+  padding:15px;
+  margin-bottom:18px;
+  border-radius:12px;
+  border:1px solid #e2e8f0;
+  background:#f8fafc;
+  font-size:14px;
+  transition:0.3s;
+}
+
+body.dark input{
+  background:#334155;
+  border:none;
+  color:white;
+}
+
+input:focus{
+  border-color:#667eea;
+  box-shadow:0 0 0 4px rgba(102,126,234,0.15);
+  outline:none;
+}
+
+.buttons{
+  display:flex;
+  gap:15px;
+}
+
+button{
+  flex:1;
+  padding:15px;
+  border:none;
+  border-radius:12px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.signup{background:#00c853;color:white;}
+.login{background:#2196f3;color:white;}
+
+button:hover{transform:translateY(-3px);}
+
+/* Dark toggle */
+.toggle{
+  position:absolute;
+  top:20px;
+  right:25px;
+  cursor:pointer;
+  font-size:20px;
+}
+
+/* Success Modal */
+.modal{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  visibility:hidden;
+  opacity:0;
+  transition:0.3s;
+}
+
+.modal.active{
+  visibility:visible;
+  opacity:1;
+}
+
+.modal-content{
+  background:white;
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  animation:pop 0.4s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(0.7);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+.modal-content button{
+  margin-top:15px;
+  background:#2196f3;
+  color:white;
+  padding:10px 20px;
+}
+
+/* Page transition */
+.fade-out{
+  opacity:0;
+  transform:scale(0.98);
+  transition:0.4s;
+}
+
+@media(max-width:768px){
+  .container{flex-direction:column;}
+  .left,.right{width:100%;}
+} 
+
+/* Particle Background Layer */
+#particles-js{
+  position:fixed;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+/* Slight glass effect to stand out from particles */
+.container{
+  backdrop-filter:blur(15px);
+  background:rgba(255,255,255,0.12);
+}
+</style>
+</head>
+
+<body>
+<div id="particles-js"></div>
+<div class="container">
+
+<div class="left">
+  <div class="logo">AU</div>
+  <h1>AURA NOTEBOOKS</h1>
+  <p>Premium notebooks crafted for creativity.</p>
+</div>
+
+<div class="right">
+  <div class="toggle" onclick="toggleDark()">🌙</div>
+  <h2>Login / Sign Up</h2>
+
+  <input id="name" placeholder="Full Name">
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+
+  <div class="buttons">
+    <button class="signup" onclick="signup()">Sign Up</button>
+    <button class="login" onclick="login()">Login</button>
+  </div>
+
+  <p id="msg"></p>
+</div>
+
+</div>
+
+<!-- Success Modal -->
+<div class="modal" id="successModal">
+  <div class="modal-content">
+    <h3>🎉 Account Created!</h3>
+    <p>Welcome to AURA NOTEBOOKS</p>
+    <button onclick="closeModal()">Continue</button>
+  </div>
+</div>
+
+<script>
+var firebaseConfig = {
+  apiKey: "AIzaSyBTxs7Z0d-UEmC2FN0Da3xBKdixWuIX9L8",
+  authDomain: "aura-367e3.firebaseapp.com",
+  databaseURL: "https://aura-367e3-default-rtdb.firebaseio.com",
+  projectId: "aura-367e3",
+  storageBucket: "aura-367e3.appspot.com",
+  messagingSenderId: "84639839552",
+  appId: "1:84639839552:web:a920de7bf45b1983ab76a5"
+};
+
+firebase.initializeApp(firebaseConfig);
+/* PARTICLE BACKGROUND */
+particlesJS("particles-js", {
+  particles: {
+    number: { value: 70 },
+    color: { value: "#ffffff" },
+    shape: { type: "circle" },
+    opacity: { value: 0.5 },
+    size: { value: 3 },
+    line_linked: {
+      enable: true,
+      distance: 150,
+      color: "#ffffff",
+      opacity: 0.4,
+      width: 1
+    },
+    move: {
+      enable: true,
+      speed: 2,
+      direction: "none",
+      out_mode: "out"
+    }
+  },
+  interactivity: {
+    detect_on: "canvas",
+    events: {
+      onhover: { enable: true, mode: "repulse" },
+      onclick: { enable: true, mode: "push" }
+    },
+    modes: {
+      repulse: { distance: 100 },
+      push: { particles_nb: 4 }
+    }
+  },
+  retina_detect: true
+});
+/* Dark Mode */
+function toggleDark(){
+  document.body.classList.toggle("dark");
+  localStorage.setItem("darkMode", document.body.classList.contains("dark"));
+}
+
+if(localStorage.getItem("darkMode")==="true"){
+  document.body.classList.add("dark");
+}
+
+/* Modal */
+function showModal(){
+  document.getElementById("successModal").classList.add("active");
+}
+function closeModal(){
+  document.getElementById("successModal").classList.remove("active");
+}
+
+/* Page Transition */
+function goToPage(url){
+  document.body.classList.add("fade-out");
+  setTimeout(()=>{ window.location.href=url; },400);
+}
+
+/* Signup */
+function signup(){
+  const email=email=document.getElementById("email").value;
+  const password=document.getElementById("password").value;
+  const name=document.getElementById("name").value;
+
+  firebase.auth().createUserWithEmailAndPassword(email,password)
+  .then(cred=>{
+    return firebase.database().ref("users/"+cred.user.uid).set({
+      name:name,email:email
+    });
+  })
+  .then(()=>{ showModal(); })
+  .catch(e=>{ document.getElementById("msg").innerText=e.message; });
+}
+
+/* Login */
+function login(){
+  const email=document.getElementById("email").value;
+  const password=document.getElementById("password").value;
+
+  firebase.auth().signInWithEmailAndPassword(email,password)
+  .then(()=>{ goToPage("n5.html"); })
+  .catch(e=>{ document.getElementById("msg").innerText=e.message; });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,449 @@
+body{
+  color: darkblue;
+}
+.nav-links{
+    color: darkblue; 
+    padding-right: 40px;
+    margin-top: 25px;
+
+} 
+.logo{
+    font-size: 25px;
+    font-weight: 600;
+    text-shadow: 6px 5px 13px darkblue;
+} 
+nav li{
+    margin: 14px;
+} 
+.button {
+  background-color: #04AA6D; /* Green */
+  border: none;
+  color: white ;
+  padding: 18px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: flex;
+  font-size: 3px;
+  margin: 20px 20px 20px ;
+  transition-duration: 0.4s;
+  cursor: pointer;
+}
+
+.button1 {
+  background-color: whitesmoke; 
+  color: white; 
+  border: 2px  #04AA6D; 
+}
+
+.button1:hover {
+  background-color: #04AA6D;
+  color: white; 
+  padding: 7px;
+}
+
+.button2 {
+  background-color: whitesmoke; 
+  color: black; 
+  border: 2px ;
+}
+
+.button2:hover {
+  background-color: red;
+  color: white; 
+  padding: 7px;
+}
+
+.button3 {
+  background-color: whitesmoke; 
+  color: black; 
+  border: 2px  #f44336;
+}
+
+.button3:hover {
+  background-color: darkblue;
+  color: whitesmoke; 
+  padding: 7px;
+}
+
+.button4 {
+  background-color: whitesmoke;
+  color: black;
+  border: 2px  #e7e7e7;
+}
+
+.button4:hover {background-color: goldenrod;padding: 7px;}
+
+.button5 {
+  background-color: whitesmoke  ;
+  color: black;
+  border: 2px  #555555;
+}
+
+.button5:hover {
+  background-color: #555555;
+  color: white; 
+  padding: 7px;
+} 
+.logo a:hover{
+  color: darkblue;
+  background-color: yellow;
+  padding: px;
+  font-size: 26px;
+} 
+.hamburger :hover{
+  background-color: red;
+}  
+.logo a:hover{
+  background-color: darkblue; 
+  color: yellow; 
+  font-size: 27px;
+  
+} 
+.train-text{
+  display: flex;
+  position: relative; 
+  animation: moveTrain 10s linear infinite;
+  padding-right:  600px;  
+} 
+.train-text:hover{
+  color: red;
+  background-color: darkblue;
+  padding-right: 600px;
+}
+#ch{
+  display: flex;
+  position:relative;
+  animation: train 10s linear  infinite;
+  padding-left: 600px;  
+  text-align: center;
+  color: blueviolet;
+  background-color: red;
+} 
+#ch:hover{
+   color: red; 
+   position: relative;
+   text-align: center;
+   padding-right: 600px; 
+   padding: 3px;
+} 
+button:hover{
+ padding: px; 
+ color: white; 
+ background-color: rgb(255, 145, 0);
+} 
+a:hover{
+  color: white;
+} 
+p:hover{
+  color: greenyellow;
+} 
+button{
+   box-shadow: 0 9px #999;
+} 
+button:active {
+  background-color: rgb(47, 255, 64);
+  color: whitesmoke;
+  box-shadow: 0 5px #666;
+  transform: translateY(8px);
+} 
+.card:hover{
+  background-color: yellow;
+} 
+.button6{
+  background-color: whitesmoke;
+}
+.button6:hover{
+  color: whitesmoke;
+  background-color:brown;
+  padding: 5px;
+} 
+
+h3 a:hover{
+  color: red;
+  padding: 14px;
+  background-color: black;
+} 
+.contact-container {
+  max-width: 600px;
+  max-height: 600px;
+  background: white;
+  padding: 30px;
+  margin: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+.contact-container h1 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.contact-container p {
+  text-align: center;
+  color: #555;
+  margin-bottom: px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 12px;
+  background-color: green;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.contact-form button:hover {
+  background-color: yellow; 
+  color: darkblue; 
+  font-weight: 600;
+} 
+.con:hover{
+ color:lightseagreen;
+  
+} 
+.contact-form{
+  height: 30px;
+}   
+
+
+
+
+
+
+
+
+
+/* ================= GLOBAL BUTTON UPGRADE ================= */
+button,
+.btn,
+.bn-btn {
+  background: linear-gradient(135deg, #ffd54f, #ffb300);
+  color: #000;
+  border: none;
+  border-radius: 40px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(255,179,0,0.5);
+  transition: all 0.35s ease;
+}
+
+/* glow layer */
+button::before,
+.btn::before,
+.bn-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.6),
+    transparent
+  );
+  transform: translateX(-100%);
+  transition: 0.6s;
+}
+
+button:hover::before,
+.btn:hover::before,
+.bn-btn:hover::before {
+  transform: translateX(100%);
+}
+
+/* hover effect */
+button:hover,
+.btn:hover,
+.bn-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 18px 45px rgba(255,179,0,0.8);
+}
+
+/* active / click */
+button:active,
+.btn:active,
+.bn-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+
+
+
+/* BUY NOW = ATTENTION GRABBER */
+.card button {
+  background: linear-gradient(135deg, #ff512f, #f09819);
+  box-shadow: 0 12px 30px rgba(255,81,47,0.7);
+}
+
+/* LOGIN */
+.btn:not(.signup) {
+  background: linear-gradient(135deg, #2196f3, #00bcd4);
+  color: white;
+}
+
+/* SIGNUP */
+.btn.signup {
+  background: linear-gradient(135deg, #00c853, #b2ff59);
+  color: #064f2b;
+}
+  
+
+
+/* DYNAMIC LIGHT ORBS */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(255,200,0,0.22), transparent 35%),
+    radial-gradient(circle at 85% 25%, rgba(0,160,255,0.18), transparent 40%),
+    radial-gradient(circle at 30% 85%, rgba(255,80,160,0.16), transparent 42%),
+    radial-gradient(circle at 70% 70%, rgba(100,255,200,0.14), transparent 40%);
+  animation: drift 20s ease-in-out infinite;
+}
+
+/* MOTION */
+@keyframes drift {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(-20px, -15px); }
+  100% { transform: translate(0,0); }
+}
+
+
+
+button::before,
+.btn::before,
+.bn-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.9),
+    transparent
+  );
+  transform: translateX(-120%);
+}
+
+button:hover::before,
+.btn:hover::before,
+.bn-btn:hover::before {
+  animation: shineMove 0.9s forwards;
+}
+
+@keyframes shineMove {
+  to { transform: translateX(120%); }
+}
+
+
+
+
+button:active::after,
+.btn:active::after,
+.bn-btn:active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.6) 10%, transparent 60%);
+  animation: ripple 0.6s ease-out;
+}
+
+@keyframes ripple {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+
+.btn:not(.signup) {
+  background: linear-gradient(135deg, #2196f3, #00c6ff);
+  color: #fff;
+}
+
+.btn.signup {
+  background: linear-gradient(135deg, #00c853, #b2ff59);
+  color: #064f2b;
+}
+
+
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255,200,0,0.22), transparent 35%),
+    radial-gradient(circle at 82% 28%, rgba(0,150,255,0.18), transparent 40%),
+    radial-gradient(circle at 35% 85%, rgba(255,90,160,0.16), transparent 45%),
+    radial-gradient(circle at 70% 70%, rgba(100,255,200,0.15), transparent 45%);
+  animation: floatGraphics 22s ease-in-out infinite;
+}
+
+@keyframes floatGraphics {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(-22px,-18px); }
+  100% { transform: translate(0,0); }
+}  
+
+
+
+.order-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  font-size: 40px;
+  font-weight: bold;
+  color: rgba(0, 0, 0, 0.07);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.receipt-box {
+  position: relative;
+  overflow: hidden;
+} 
+.map-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.map-container iframe {
+  width: 100%;
+  max-width: 1200px;   /* increase for larger map */
+  height: 700px;       /* make it taller */
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+@media (max-width: 768px) {
+  .map-container iframe {
+    height: 300px;
+  }
+}
+
+
